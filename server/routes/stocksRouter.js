@@ -1,5 +1,5 @@
 const express = require("express");
-const { getTweets } = require("../src/tweetScrapper");
+const { getStockTweets } = require("../src/tweetScrapper");
 const getResFromGemini = require("../services/getResFromGemini");
 const router = express.Router({ mergeParams: true });
 
@@ -7,7 +7,6 @@ const MAX_TWEETS = 200;
 
 const BASE_URL =
   "https://api.twitterapi.io/twitter/tweet/advanced_search?queryType=Top&query=";
-const API_KEY = process.env.STOCKS_API_KEY;
 
 router.post("/stock-data", async (req, res, next) => {
   // get data
@@ -33,7 +32,7 @@ router.post("/stock-data", async (req, res, next) => {
   const search_URL = `${BASE_URL}${queryParams}`;
 
   // fetch tweets
-  const tweets = await getTweets(search_URL, MAX_TWEETS, API_KEY);
+  const tweets = await getStockTweets(search_URL, MAX_TWEETS);
 
   // analyze tweets
   const postivePercentage = await analyzeSentimentGemini(tweets);
